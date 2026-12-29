@@ -40,7 +40,7 @@ const CACHE_ROOT = path.resolve(
 // 内存中保存已解析的检查元数据与近期解码的切片（加速调窗与滑块切换）
 const studyCache = new Map<string, CloudStudyInfo>();
 const decodedSliceCache = new Map<string, DecodedDicomSlice>();
-const MAX_DECODED_CACHE = 40;
+const MAX_DECODED_CACHE = 8;
 
 export function sanitizeInputUrl(raw: string): string {
   const trimmed = raw.trim().replace(/^\[+/, "").replace(/\]+$/, "").trim();

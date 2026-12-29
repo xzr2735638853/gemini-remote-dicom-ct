@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: gemini-remote-dicom-ct
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: DICOM_CACHE_DIR
+        value: /tmp/dicom_cache

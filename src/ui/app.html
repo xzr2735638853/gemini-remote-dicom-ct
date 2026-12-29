@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>云影像薄层 CT 浏览器 · Gemini MCP App</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app" class="viewer-shell">
+      <header class="viewer-header">
+        <div class="header-main">
+          <div class="title-row">
+            <h1 id="study-title" class="study-title">云影像薄层 CT 浏览器</h1>
+            <span id="conn-badge" class="badge badge-neutral">连接中...</span>
+          </div>
+          <p id="study-meta" class="study-meta">等待云影像数据加载...</p>
+        </div>
+        <div class="header-actions">
+          <select id="series-select" class="select" aria-label="选择序列"></select>
+          <button id="btn-ask-gemini" class="btn btn-primary hidden" type="button">
+            请 Gemini 细看当前层
+          </button>
+        </div>
+      </header>
+
+      <section class="window-bar" aria-label="窗宽窗位预设">
+        <span class="bar-label">窗宽/窗位：</span>
+        <button class="chip active" data-preset="abdomen" type="button">腹部软组织 400/40</button>
+        <button class="chip" data-preset="urinary" type="button">泌尿/结石 400/50</button>
+        <button class="chip" data-preset="bone" type="button">骨窗 1500/400</button>
+        <button class="chip" data-preset="lung" type="button">肺窗 1500/-600</button>
+        <button class="chip" data-preset="liver" type="button">肝窗 150/60</button>
+        <button class="chip" data-preset="default" type="button">DICOM默认</button>
+      </section>
+
+      <main id="viewport" class="viewport" title="在影像区域滚动鼠标滚轮可上下切换层面">
+        <img id="ct-image" class="ct-image hidden" alt="CT 切片图像" />
+        <div id="empty-placeholder" class="empty-placeholder">
+          正在等待云影像切片渲染...
+        </div>
+        <div id="hud-tr" class="hud hud-tr"></div>
+        <div id="hud-bl" class="hud hud-bl"></div>
+        <div id="hud-br" class="hud hud-br"></div>
+      </main>
+
+      <section class="scrubber-bar" aria-label="层面浏览控制">
+        <div class="scrubber-buttons">
+          <button id="btn-prev10" class="btn btn-ghost btn-sm" type="button">-10</button>
+          <button id="btn-prev" class="btn btn-ghost btn-sm" type="button">上一层</button>
+        </div>
+        <input
+          id="slice-slider"
+          class="slider"
+          type="range"
+          min="1"
+          max="1"
+          value="1"
+          aria-label="切片层面滑块"
+        />
+        <div class="scrubber-buttons">
+          <button id="btn-next" class="btn btn-ghost btn-sm" type="button">下一层</button>
+          <button id="btn-next10" class="btn btn-ghost btn-sm" type="button">+10</button>
+        </div>
+      </section>
+
+      <footer class="viewer-footer">
+        <span id="status-msg" class="status-msg">就绪</span>
+        <div class="footer-right">
+          <button id="btn-attach-ctx" class="btn btn-ghost btn-xs hidden" type="button">
+            将当前层附加上下文
+          </button>
+          <span id="slice-counter" class="slice-counter">Im: -/-</span>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

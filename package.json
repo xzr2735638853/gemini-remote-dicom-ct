@@ -1,0 +1,35 @@
+{
+  "name": "gemini-remote-mcp-app",
+  "version": "1.0.0",
+  "description": "面向 Gemini 自定义连接器的远程 MCP App（Streamable HTTP + 交互式任务看板 UI）",
+  "type": "module",
+  "scripts": {
+    "build:ui": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "npm run build:ui && npm run build:server",
+    "start": "node dist/server/index.js",
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:ui": "vite build --watch",
+    "verify": "tsx scripts/verify-mcp.ts",
+    "deploy:hf": "tsx scripts/deploy-hf.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "cors": "^2.8.5",
+    "dicom-parser": "^1.8.21",
+    "express": "^5.3.0",
+    "jpeg-js": "^0.4.4",
+    "jpeg-lossless-decoder-js": "^2.1.2",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-singlefile": "^2.2.0"
+  }
+}
